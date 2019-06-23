@@ -30,17 +30,16 @@ exit
 cd /etc/nginx/sites-
 cd /etc/nginx/sites-enabled/
 ls
-nano``` **_EXAMPLE.COM-** 
-```console
+nano **_EXAMPLE.COM_** 
 cd /etc/certs
 cd /etc/ssl/certs
 ls
 openssl x509 -noout -in example.crt 
 openssl x509 -noout -text -in example.crt 
 cd ~/
-openssl req -new -newkey rsa:2048 -nodes -keyout example_new.key -out example_new.csr
+openssl req -new -newkey rsa:2048 -nodes -keyout EXAMPLE_YEAR.key -out EXAMPLE_YEAR.csr
 ls
-less example_new.csr 
+less EXAMPLE_YEAR.csr 
 ls
 cat www_example_com.crt www_example_com.ca-bundle 
 cat www_example_com.crt www_example_com.ca-bundle >> example_new.crt
