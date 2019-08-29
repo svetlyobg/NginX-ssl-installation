@@ -1,4 +1,4 @@
-# ssl instalaltion on NginX
+# SSSL Instalaltion On NginX
 
 
 1. Check current configuration
@@ -15,14 +15,19 @@ to do - show configuration
 /etc/ssl/tab.example.co.uk/
 ```
 
-Go to home dir and generate ceritificate request(CSR) and private key
->cd ~/  
->openssl req -new -newkey rsa:2048 -nodes -keyout tab_example_2019.key -out tab_example_2019.csr
-
-Check and copy CSR INTO NAMECHEAP
->cat tab_example_2019.csr
+4. Go to home dir and generate ceritificate request(CSR) and private key
+```console
+cd ~/
 ```
------BEGIN CERTIFICATE REQUEST-----
+```console
+openssl req -new -newkey rsa:2048 -nodes -keyout tab_example_2019.key -out tab_example_2019.csr
+```
+
+5. Check and copy CSR INTO NAMECHEAP
+```console
+cat tab_example_2019.csr
+```
+>-----BEGIN CERTIFICATE REQUEST-----
 <base64-encoded-csr-content>
 ...
 ...
@@ -33,16 +38,18 @@ Check and copy CSR INTO NAMECHEAP
 ...
 <base64-encoded-csr-content>
 -----END CERTIFICATE REQUEST-----
-```
 
-UPLOAD THE BUNDLE AND .CRT TO THE HOME DIRECTORY (/home/user/) ( filezilla, scp,).
+
+6. Upload the bundle and .crt to the home directory (/home/user/) ( filezilla, scp,).
 *BUNDLE - your certificate* and the certificates of the issuer (certificate chain). The certificate contains the public key.
 
-Go to folder with current certificates
->cd /etc/ssl/tab.example.co.uk/  
->ls
+7. Go to folder with current certificates
+```console
+cd /etc/ssl/tab.example.co.uk/
+ls
+```
 
-RENAME THE OLD PEM JUST IN CASE FOR BACKUP
+8. RENAME THE OLD PEM JUST IN CASE FOR BACKUP
 >sudo cp key key.2019.old   
 >sudo cp pem pem.2019.old  
 
