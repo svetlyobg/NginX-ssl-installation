@@ -1,5 +1,59 @@
-# SSSL Instalaltion On NginX
+# SSL Instalaltion On NginX
 
+***
+# How to Install/Renew Nginx/Ubuntu SSL Certificate 
+
+### 1. Request CSR
+```console
+openssl req -new -newkey rsa:2048 -nodes -keyout  DOMAIN.key -out DOMAIN.csr
+```
+### 2. Open, Copy and Paste the CSR Into the CA
+```console
+cat DOMAIN.csr
+```
+-----BEGIN CERTIFICATE REQUEST-----
+<base64-encoded-csr-content>
+***
+***
+***
+<base64-encoded-csr-content>
+-----END CERTIFICATE REQUEST-----
+
+### 4. Somehow Validate the CSR
+
+### 5. Somehow Upload Both .ca-bundle and .crt to the Server
+
+### 6. Backup the Previous .key and pem files
+```console
+cd /etc/ssl/WEBSITE-DIRECTORY/
+sudo cp DOMAINKEY DOMAINKEY.old
+sudo cp DOMAINPEM DOMAINPEM.old
+sudo cp DOMAINCRT DOMAINCRT.old
+sudo cp DOMAINBUNDLE DOMAIN.old
+```
+### 7. Create a New pem File
+```console
+cd ~/
+cat DOMAIN.crt DOMAIN.ca-bundle >> pem
+```
+### 8. Check if the – – – BEGIN AND – – – END – Certificate Lines are Correctly Written
+```console
+less pem
+```
+### 9. Change The .key Permissions To Read-Only
+```console
+sudo chmod 400 key
+```
+### 10. Move Both the New pem and the New key Files to the SSL Directory
+```console
+sudo mv pem /etc/ssl/WEBSITE-DIRECTORY/
+sudo mv DOMAIN.key /etc/ssl/WEBSITE-DIRECTORY/key
+```
+### 11. Restart the Nginx Service
+```console
+sudo service nginx restart
+```
+***
 
 1. Check current configuration
 ```console
