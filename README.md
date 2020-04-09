@@ -17,6 +17,7 @@ cat DOMAIN.csr
 ***
 ***
 <base64-encoded-csr-content>
+
 -----END CERTIFICATE REQUEST-----
 
 ### 4. Somehow Validate the CSR
