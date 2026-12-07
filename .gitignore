@@ -1,0 +1,19 @@
+# SSL/TLS certificates and private keys — never commit real keys or certs
+*.key
+*.pem
+*.crt
+*.cer
+*.csr
+*.ca-bundle
+*.p12
+*.pfx
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
